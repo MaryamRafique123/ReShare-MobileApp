@@ -1,16 +1,16 @@
 
 import React, { useState } from 'react';
-import { Alert } from 'react-native';
 
 import LoginScreen from './components/LoginScreen';
 import SignupScreen from './components/SignupScreen';
 import HomeScreen from './components/HomeScreen';
 import DonationDetailsScreen from './components/DonationDetailsScreen';
+import AddDonationScreen from './components/AddDonationScreen';
+import MyActivityScreen from './components/MyActivityScreen';
 
 export default function App() {
 
   const [screen, setScreen] = useState('login');
-
   const [selectedDonation, setSelectedDonation] = useState(null);
 
   // Login Screen
@@ -40,12 +40,8 @@ export default function App() {
           setSelectedDonation(item);
           setScreen('details');
         }}
-        onAddDonation={() => {
-          Alert.alert('Coming Soon', 'Add Donation screen is not connected yet.');
-        }}
-        onActivity={() => {
-          Alert.alert('Coming Soon', 'My Activity screen is not connected yet.');
-        }}
+        onAddDonation={() => setScreen('addDonation')}
+        onActivity={() => setScreen('activity')}
       />
     );
   }
@@ -55,6 +51,24 @@ export default function App() {
     return (
       <DonationDetailsScreen
         donation={selectedDonation}
+        onBack={() => setScreen('home')}
+      />
+    );
+  }
+
+  // Add Donation Screen
+  if (screen === 'addDonation') {
+    return (
+      <AddDonationScreen
+        onBack={() => setScreen('home')}
+      />
+    );
+  }
+
+  // My Activity Screen
+  if (screen === 'activity') {
+    return (
+      <MyActivityScreen
         onBack={() => setScreen('home')}
       />
     );
