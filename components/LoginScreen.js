@@ -9,19 +9,23 @@ import {
   Alert
 } from 'react-native';
 
-export default function LoginScreen({ onSignup }) {
+export default function LoginScreen({ onSignup, onLogin })  {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const login = () => {
-    if (email === '' || password === '') {
-      Alert.alert('Error', 'Please enter email and password');
-    } else {
-      Alert.alert('Success', 'Login successful!');
-    }
-  };
+  
+   
 
+  const login = () => {
+  if (email === '' || password === '') {
+    Alert.alert('Error', 'Please enter email and password');
+  } else {
+    Alert.alert('Test', 'Login button is working!');
+    onLogin();
+  }
+
+};
   return (
     <View style={styles.container}>
 
